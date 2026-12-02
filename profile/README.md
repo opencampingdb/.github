@@ -16,7 +16,9 @@ curl -fsSL -o places.ndjson.gz "$(jq -r .places.url manifest.json)"
 echo "$(jq -r .places.sha256 manifest.json)  places.ndjson.gz" | shasum -a 256 -c
 ```
 
-`places.ndjson.gz` holds one JSON place per line, about 6 MB compressed for the whole of Australia. A release also carries the reviews, the ids of merged places, matched Wikimedia Commons photos and the same data as an SQLite database (`ocdb.sqlite.gz`), with changesets that update an earlier copy in place. The current record format is 13 and the database layout is 2.
+`places.ndjson.gz` holds one JSON place per line, about 13 MB compressed for the whole of Australia. A release also carries the reviews, the ids of merged places, matched Wikimedia Commons photos and the same data as an SQLite database (`ocdb.sqlite.gz`), with changesets that update an earlier copy in place. The manifest's `format_version`, `format_minor` and `layout_version` say which record format and database layout a release uses.
+
+Download the releases. Don't clone the data repository to get the data: it holds the pipeline and one file per place, nearly 100,000 files.
 
 [CONNECTING.md](https://github.com/opencampingdb/data/blob/main/CONNECTING.md) explains each field, the 33 kinds of place and how to keep a copy current. A format change that older readers would misread is announced in a `format-change` issue on [data](https://github.com/opencampingdb/data/issues) before it ships.
 
