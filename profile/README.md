@@ -40,6 +40,7 @@ If you run a campground or caravan park, you can [claim your place](https://open
 |---|---|
 | [data](https://github.com/opencampingdb/data) | The places, the nightly OpenStreetMap sync, validation, the releases and the MapRoulette challenges for mappers (ODbL 1.0) |
 | [feedback-engine](https://github.com/opencampingdb/feedback-engine) | The SDK, the intake, a photo kit apps run for themselves, and the rules that turn feedback into changes (Apache 2.0) |
+| [places-js](https://github.com/opencampingdb/places-js) | `@opencampingdb/places`, which reads a release in Node, browsers and React Native: download, verify, keep a copy, places near a point (Apache 2.0) |
 | [opencampingdb.github.io](https://github.com/opencampingdb/opencampingdb.github.io) | The website and its owner pages |
 | [.github](https://github.com/opencampingdb/.github) | This profile and the [governance](https://github.com/opencampingdb/.github/blob/main/GOVERNANCE.md) |
 | `inbox` (private) | Raw feedback and owners' contact details, before anything reaches the data |
