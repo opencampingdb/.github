@@ -20,7 +20,7 @@ echo "$(jq -r .places.sha256 manifest.json)  places.ndjson.gz" | shasum -a 256 -
 
 Download the releases. Don't clone the data repository to get the data: it holds the pipeline and one file per place, nearly 100,000 files.
 
-[CONNECTING.md](https://github.com/opencampingdb/data/blob/main/CONNECTING.md) explains each field, the 33 kinds of place and how to keep a copy current. A format change that older readers would misread is announced in a `format-change` issue on [data](https://github.com/opencampingdb/data/issues) before it ships.
+Start with the [quickstart for Connecting apps](https://github.com/opencampingdb/data/blob/main/CONNECTING.md). It goes from the manifest to the places near a point, and links the reference pages that explain each field, the 33 kinds of place and how to keep a copy current. A format change that older readers would misread is announced in a `format-change` issue on [data](https://github.com/opencampingdb/data/issues) before it ships.
 
 ## Send feedback from your app
 
