@@ -16,9 +16,11 @@ curl -fsSL -o places.ndjson.gz "$(jq -r .places.url manifest.json)"
 echo "$(jq -r .places.sha256 manifest.json)  places.ndjson.gz" | shasum -a 256 -c
 ```
 
-`places.ndjson.gz` holds one JSON place per line, about 6 MB compressed for the whole of Australia. A release also carries the reviews, the ids of merged places, matched Wikimedia Commons photos and the same data as an SQLite database (`ocdb.sqlite.gz`), with changesets that update an earlier copy in place. The current record format is 13 and the database layout is 2.
+`places.ndjson.gz` holds one JSON place per line, about 13 MB compressed for the whole of Australia. A release also carries the reviews, the ids of merged places, matched Wikimedia Commons photos and the same data as an SQLite database (`ocdb.sqlite.gz`), with changesets that update an earlier copy in place. The manifest's `format_version`, `format_minor` and `layout_version` say which record format and database layout a release uses.
 
-[CONNECTING.md](https://github.com/opencampingdb/data/blob/main/CONNECTING.md) explains each field, the 33 kinds of place and how to keep a copy current. A format change that older readers would misread is announced in a `format-change` issue on [data](https://github.com/opencampingdb/data/issues) before it ships.
+Download the releases. Don't clone the data repository to get the data: it holds the pipeline and one file per place, nearly 100,000 files.
+
+Start with the [quickstart for Connecting apps](https://github.com/opencampingdb/data/blob/main/CONNECTING.md). It goes from the manifest to the places near a point, and links the reference pages that explain each field, the 33 kinds of place and how to keep a copy current. A format change that older readers would misread is announced in a `format-change` issue on [data](https://github.com/opencampingdb/data/issues) before it ships.
 
 ## Send feedback from your app
 
@@ -38,6 +40,7 @@ If you run a campground or caravan park, you can [claim your place](https://open
 |---|---|
 | [data](https://github.com/opencampingdb/data) | The places, the nightly OpenStreetMap sync, validation, the releases and the MapRoulette challenges for mappers (ODbL 1.0) |
 | [feedback-engine](https://github.com/opencampingdb/feedback-engine) | The SDK, the intake, a photo kit apps run for themselves, and the rules that turn feedback into changes (Apache 2.0) |
+| [places-js](https://github.com/opencampingdb/places-js) | `@opencampingdb/places`, which reads a release in Node, browsers and React Native: download, verify, keep a copy, places near a point (Apache 2.0) |
 | [opencampingdb.github.io](https://github.com/opencampingdb/opencampingdb.github.io) | The website and its owner pages |
 | [.github](https://github.com/opencampingdb/.github) | This profile and the [governance](https://github.com/opencampingdb/.github/blob/main/GOVERNANCE.md) |
 | `inbox` (private) | Raw feedback and owners' contact details, before anything reaches the data |
