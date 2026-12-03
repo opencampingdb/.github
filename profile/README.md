@@ -24,7 +24,7 @@ Start with the [quickstart for Connecting apps](https://github.com/opencampingdb
 
 ## Send feedback from your app
 
-The [feedback engine](https://github.com/opencampingdb/feedback-engine) SDK, `@opencampingdb/feedback`, sends reports, reviews, checks and the prices places publish. It asks for the traveller's consent and queues submissions while the phone is offline. It isn't on npm: [build and pack it](https://github.com/opencampingdb/feedback-engine/blob/main/docs/integration.md#2-install) from the repository, then install the `.tgz` in your app.
+The [feedback engine](https://github.com/opencampingdb/feedback-engine) SDK, `@opencampingdb/feedback`, sends reports, reviews, checks and the prices places publish. It asks for the traveller's consent and queues submissions while the phone is offline. Install it with `npm install @opencampingdb/feedback`.
 
 Every submission passes [quality rules](https://github.com/opencampingdb/feedback-engine/blob/main/README.md#how-the-quality-rules-work) before it changes the data. A fact report from an attested install (App Attest or Play Integrity) usually applies at once, and one without attestation needs a second device, on another network, to report the same value within 90 days. Changes reach the data as pull requests: automatic ones merge once their checks pass, and the rest wait for a person.
 
